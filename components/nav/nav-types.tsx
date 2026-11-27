@@ -1,3 +1,4 @@
+/* For Sidebar */
 export type SidebarGroup = {
   id: string;
   name: string;
@@ -10,8 +11,10 @@ export type GroupSidebarProps = {
   joinHref?: string
 };
 
+/* For Topbar */
 export type TopBarProps = {
   email: string | undefined;
 };
 
+/* For Sidebar Events */
 export type Tab = "events" | "friends" | "calendar";
