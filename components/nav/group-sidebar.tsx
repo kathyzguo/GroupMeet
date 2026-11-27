@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, UserPlus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils"; // swap for your own class-joining helper if you don't have one
-import type { GroupSidebarProps } from "./nav_types";
+import type { GroupSidebarProps } from "./nav-types";
 
 function initials(name: string) {
   return (
@@ -112,7 +112,7 @@ export default function GroupSidebar({
   return (
     <nav
       aria-label="Groups"
-      className="relative z-20 flex h-full w-[72px] shrink-0 flex-col items-center gap-2 bg-zinc-900 py-3"
+      className="relative z-30 flex h-full w-[72px] shrink-0 flex-col items-center gap-2 bg-zinc-900 py-3"
     >
       {/* Home / dashboard */}
       <Tile

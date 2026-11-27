@@ -9,3 +9,9 @@ export type GroupSidebarProps = {
   createHref?: string;
   joinHref?: string
 };
+
+export type TopBarProps = {
+  email: string | undefined;
+};
+
+export type Tab = "events" | "friends" | "calendar";
