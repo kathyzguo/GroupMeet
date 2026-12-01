@@ -2,7 +2,6 @@ import type {EventItem} from "./page-types"
 
 function formatTime(iso: string) {
   return new Date(iso).toLocaleString(undefined, {
-    weekday: "short",
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -14,28 +13,27 @@ export default function EventTile({ event }: { event: EventItem }) {
   return (
     <article
       className="
-        group flex w-full min-w-[300px] max-w-[500px] flex-1 basis-[300px]
+        relative flex w-full max-w-[350px]
         flex-col rounded-3xl bg-white p-6 text-gray-900
-        shadow-[0_0_24px_4px_rgba(20,208,255,0.35),0_12px_36px_6px_rgba(131,0,254,0.25)]
-        transition-colors duration-300
-        hover:bg-gradient-to-b hover:from-[#14D0FF] hover:to-[#8300FE]
-        hover:text-white
+        shadow-[-2px_-2px_10px_6px_rgba(0,225,255,0.25),4px_4px_12px_8px_rgba(132,0,255,0.25)]
+        transition-transform duration-300 ease-out
+        hover:z-10 hover:scale-105
       "
     >
       <h3 className="text-xl font-semibold">{event.name}</h3>
 
-      <hr className="my-4 border-t border-gray-200 group-hover:border-white/40" />
+      <hr className="my-4 border-t border-gray-200" />
 
-      <p className="text-sm leading-relaxed text-gray-600 group-hover:text-white/90">
-        {event.description || "No description provided"}
+      <p className="text-sm leading-relaxed text-gray-600">
+        {event.description || "No description provided."}
       </p>
 
-      <hr className="my-4 border-t border-gray-200 group-hover:border-white/40" />
-
       <div className="mt-auto space-y-1 text-sm font-medium">
-        <p>{formatTime(event.start_time)}</p>
-        <p className="text-gray-600 group-hover:text-white/90">
-          {event.location || "No Location"}
+        <hr className="my-4 border-t border-gray-200" />
+        {event.end_time ? <p>{formatTime(event.start_time)} to {formatTime(event.end_time)}</p> : 
+        <p>{formatTime(event.start_time)}</p>}
+        <p className="text-gray-600">
+          {event.location || "Location to be announced"}
         </p>
       </div>
     </article>
