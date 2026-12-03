@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type {SidebarGroup} from "@/components/nav/nav-types"
 import GroupSidebar from "@/components/nav/group-sidebar";
@@ -30,8 +31,22 @@ async function TopBarLoader() {
   const supabase = await createClient();
 
   const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/auth/login");
 
-  return <TopBar email={user?.email} />
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("username, profile_img")
+    .eq("id", user.id)
+    .single();
+
+  if (error) console.error(error);
+
+  return (
+    <TopBar
+      username = {profile?.username}
+      profile_img = {profile?.profile_img}
+    />
+  );
 }
 
 export default async function DashboardLayout({children}: {children: React.ReactNode}) {

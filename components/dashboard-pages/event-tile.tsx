@@ -30,10 +30,13 @@ export default function EventTile({ event }: { event: EventItem }) {
 
       <div className="mt-auto space-y-1 text-sm font-medium">
         <hr className="my-4 border-t border-gray-200" />
-        {event.end_time ? <p>{formatTime(event.start_time)} to {formatTime(event.end_time)}</p> : 
-        <p>{formatTime(event.start_time)}</p>}
+        {event.start_time == null ? (<p>Time: TBD</p>) : (
+          <p>{formatTime(event.start_time)}
+            {event.end_time != null && ` to ${formatTime(event.end_time)}`}
+          </p>
+        )}
         <p className="text-gray-600">
-          {event.location || "Location to be announced"}
+          {event.location || "Location: TBD"}
         </p>
       </div>
     </article>

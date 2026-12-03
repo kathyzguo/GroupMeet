@@ -13,7 +13,8 @@ export type GroupSidebarProps = {
 
 /* For Topbar */
 export type TopBarProps = {
-  email: string | undefined;
+  username: string | null;
+  profile_img: string | null;
 };
 
 /* For Sidebar Events */

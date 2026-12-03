@@ -3,11 +3,13 @@ export type EventItem = {
   id: string;
   name: string;
   description: string | null;
-  start_time: string;
-  end_time?: string;
+  start_time: string | null;
+  end_time: string | null;
   location: string | null;
-  type: Type
-  group_id?: string
+  tags: string[];
+  type: Type;
+  group_id: string | null;
+  created_by: string
 };
 
 export type Type = "GROUP" | "DIRECT"
